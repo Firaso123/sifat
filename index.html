@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صفات الحروف | تدريب ومراجعة</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Tahoma,Arial,sans-serif}
+#night{position:absolute;opacity:0}
+main{--bg:#f4f6f1;--card:#fff;--line:#dbe4de;--ink:#163833;--muted:#526c64;--accent:#096756;--soft:#e1f3eb;--bad:#a23a2b;--red:#fff0eb;background:var(--bg);color:var(--ink);min-height:100vh;padding:16px 13px 38px}
+#night:checked+main{--bg:#0e1b1c;--card:#162928;--line:#334b48;--ink:#edf7ef;--muted:#aec6bf;--accent:#83dbc2;--soft:#22483f;--bad:#ffbaa8;--red:#502d2b;color-scheme:dark}
+article{max-width:540px;margin:auto}header,nav,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:6px}
+h1{font-size:22px;margin:0}button,label,summary{cursor:pointer;touch-action:manipulation}
+button,header label{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:44px;text-align:center}
+header label{min-width:86px;font-size:15px}#night:focus-visible+main header label{outline:2px solid}
+header label:after{content:'☾  ليلي'}#night:checked+main header label:after{content:'☀  نهاري'}
+nav{margin:12px 0;background:var(--line);border-radius:14px;padding:4px}nav button{flex:1;background:none;border:0;min-height:40px;padding:4px}
+nav .on{background:var(--card);color:var(--accent);font-weight:bold;box-shadow:0 2px 6px #0001}
+p,footer{margin:10px 0;color:var(--muted);font-size:14px}footer{text-align:center;margin-top:22px}
+details,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:8px 0;overflow:hidden}
+summary{padding:10px 14px;justify-content:flex-start;list-style:none}summary::-webkit-details-marker{display:none}
+summary b{font: bold 29px Georgia,serif;width:46px;text-align:center;background:var(--soft);color:var(--accent);border-radius:12px;line-height:46px}
+summary:after{content:'＋';margin-right:auto;color:var(--accent)}details[open] summary:after{content:'−'}
+details div{padding:0 15px 14px;line-height:2;color:var(--accent);font-weight:bold}
+.hero{background:#104f46;color:#fff;position:relative;text-align:center;isolation:isolate;padding:7px;overflow:hidden}
+.hero:before,.hero:after{content:'';position:absolute;top:50%;width:145px;height:145px;transform:translateY(-50%) rotate(22.5deg);background:repeating-conic-gradient(from 0deg,#edce8f30 0deg 1deg,transparent 1deg 15deg);border:1px solid #e8c58855;outline:1px solid #e8c58855;outline-offset:7px;z-index:-1}
+.hero:before{right:-85px}.hero:after{left:-85px}
+.hero strong{display:block;font: bold 60px/1.1 'Times New Roman',serif}.hero span{color:#ffe1a6;font-weight:bold}
+form{padding:12px}h2{font-size:16px;margin:0 0 7px}h2 small{font-weight:400;color:var(--muted)}
+.row>*{flex:1}.row{margin-bottom:7px}.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+button.sel{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:bold}
+button.wrong{background:var(--red);border-color:var(--bad);color:var(--bad)}
+button.good{border:2px solid var(--accent);color:var(--accent);background:var(--soft)}
+button:disabled{opacity:1;cursor:default}
+.primary{display:block;width:100%;margin-top:12px;background:var(--accent);color:var(--card);font-weight:bold;border:0;min-height:48px}
+.stats{font-size:14px;color:var(--muted);display:flex;justify-content:space-between}
+.track{height:5px;border-radius:4px;background:var(--line);margin:7px 0 12px;overflow:hidden}.track i{display:block;height:100%;background:var(--accent)}
+#msg:not(:empty){padding:10px;border-radius:10px;background:var(--soft);margin-top:10px}#msg.err{background:var(--red);color:var(--bad)}
+#tools{text-align:center}#tools button{background:none;color:var(--muted);font-size:14px;border:0;text-decoration:underline}
+[hidden]{display:none!important}@media(max-width:365px){form{padding:9px}button{padding:6px 2px;font-size:15px}h1{font-size:19px}}
+</style>
+<body><input type="checkbox" id="night"><main><article>
+<header><h1>صفات الحروف</h1><label for="night" aria-label="تبديل الوضع الليلي"></label></header>
+<nav hidden><button class="on">تدرّب</button><button>بطاقات الحروف</button></nav>
+<section id="quiz" hidden>
+<div class="stats"><span id="count"></span><span id="score"></span></div><div class="track"><i></i></div>
+<div class="panel"><div class="hero"><strong></strong><span></span></div>
+<form><div id="options"></div><div id="msg" role="status"></div><button class="primary">تحقّق من الإجابة</button></form></div>
+</section>
+<section id="cards"><p>تذكّر صفات كل حرف، ثم اضغط عليه لكشف الإجابة.</p>
+<p id="fallback">إذا لم تستجب البطاقات أو لم يظهر الاختبار، افتح الملف في متصفح يدعم تشغيل الصفحات التفاعلية.</p>
+<details><summary><b>ء</b>الهمزة</summary><div>مجهورة، شديدة، مستفلة، منفتحة</div></details>
+<details><summary><b>ب</b>الباء</summary><div>مجهورة، شديدة، مستفلة، منفتحة، مقلقلة</div></details>
+<details><summary><b>ت</b>التاء</summary><div>مهموسة، شديدة، مستفلة، منفتحة</div></details>
+<details><summary><b>ث</b>الثاء</summary><div>مهموسة، رخوة، مستفلة، منفتحة</div></details>
+<details><summary><b>ج</b>الجيم</summary><div>مجهورة، شديدة، مستفلة، منفتحة، مقلقلة</div></details>
+<details><summary><b>ح</b>الحاء</summary><div>مهموسة، رخوة، مستفلة، منفتحة</div></details>
+<details><summary><b>خ</b>الخاء</summary><div>مهموسة، رخوة، مستعلية، منفتحة</div></details>
+<details><summary><b>د</b>الدال</summary><div>مجهورة، شديدة، مستفلة، منفتحة، مقلقلة</div></details>
+<details><summary><b>ذ</b>الذال</summary><div>مجهورة، رخوة، مستفلة، منفتحة</div></details>
+<details><summary><b>ر</b>الراء</summary><div>مجهورة، بَيْنِيَّة، مستفلة، منفتحة، منحرفة، مكرّرة</div></details>
+<details><summary><b>ز</b>الزاي</summary><div>مجهورة، رخوة، مستفلة، منفتحة، فيها صفير</div></details>
+<details><summary><b>س</b>السين</summary><div>مهموسة، رخوة، مستفلة، منفتحة، فيها صفير</div></details>
+<details><summary><b>ش</b>الشين</summary><div>مهموسة، رخوة، مستفلة، منفتحة، متفشّية</div></details>
+<details><summary><b>ص</b>الصاد</summary><div>مهموسة، رخوة، مستعلية، مُطبَقة، فيها صفير</div></details>
+<details><summary><b>ض</b>الضاد</summary><div>مجهورة، رخوة، مستعلية، مُطبَقة، مستطيلة</div></details>
+<details><summary><b>ط</b>الطاء</summary><div>مجهورة، شديدة، مستعلية، مُطبَقة، مقلقلة</div></details>
+<details><summary><b>ظ</b>الظاء</summary><div>مجهورة، رخوة، مستعلية، مُطبَقة</div></details>
+<details><summary><b>ع</b>العين</summary><div>مجهورة، بَيْنِيَّة، مستفلة، منفتحة</div></details>
+<details><summary><b>غ</b>الغين</summary><div>مجهورة، رخوة، مستعلية، منفتحة</div></details>
+<details><summary><b>ف</b>الفاء</summary><div>مهموسة، رخوة، مستفلة، منفتحة</div></details>
+<details><summary><b>ق</b>القاف</summary><div>مجهورة، شديدة، مستعلية، منفتحة، مقلقلة</div></details>
+<details><summary><b>ك</b>الكاف</summary><div>مهموسة، شديدة، مستفلة، منفتحة</div></details>
+<details><summary><b>ل</b>اللام</summary><div>مجهورة، بَيْنِيَّة، مستفلة، منفتحة، منحرفة</div></details>
+<details><summary><b>م</b>الميم</summary><div>مجهورة، بَيْنِيَّة، مستفلة، منفتحة، فيها غُنّة</div></details>
+<details><summary><b>ن</b>النون</summary><div>مجهورة، بَيْنِيَّة، مستفلة، منفتحة، فيها غُنّة</div></details>
+<details><summary><b>ه</b>الهاء</summary><div>مهموسة، رخوة، مستفلة، منفتحة</div></details>
+<details><summary><b>و</b>الواو</summary><div>مجهورة، رخوة، مستفلة، منفتحة، لَيْنِيَّة</div></details>
+<details><summary><b>ا</b>الألف</summary><div>مجهورة، رخوة، مستفلة، منفتحة</div></details>
+<details><summary><b>ي</b>الياء</summary><div>مجهورة، رخوة، مستفلة، منفتحة، لَيْنِيَّة</div></details>
+</section>
+<div id="tools" hidden><button id="restart">تصفير التقدّم</button><p id="storage"></p></div>
+<footer>التجويد المصوّر · د. أيمن سويد<br>صفات الحروف موزّعة على حروف الهجاء · ص ٢٠٤–٢٠٥</footer>
+</article></main>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),num=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])
+const cards=all('details').map(d=>[d.querySelector('b').textContent,d.querySelector('summary').lastChild.textContent,d.querySelector('div').textContent.split('، ')])
+const groups=[["مجهورة","مهموسة"],["شديدة","رخوة","بَيْنِيَّة"],["مستفلة","مستعلية"],["منفتحة","مُطبَقة"],["مقلقلة","منحرفة","مكرّرة","فيها صفير","متفشّية","مستطيلة","فيها غُنّة","لَيْنِيَّة"]],none='لا توجد',key='sifat29.v1',night=$('#night'),btn=$('.primary'),msg=$('#msg'),box=$('#options')
+groups[4].push(none)
+function fresh(ids=cards.map((_,i)=>i)){
+ for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ return {ids,pos:0,errors:[],graded:false,picks:[]}
+}
+let st=fresh()
+try{let x=JSON.parse(localStorage.getItem(key));if(x&&x.ids.length&&x.ids.every(i=>cards[i])&&x.pos<=x.ids.length)st=x
+night.checked=localStorage.getItem(key+'theme')==='1'}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(st));localStorage.setItem(key+'theme',night.checked?'1':'0')}catch{$('#storage').textContent='الحفظ غير متاح هنا. يبقى تقدّمك حتى إغلاق الصفحة.'}}
+night.onchange=save
+function show(t,bad=false){msg.textContent=t;msg.className=bad?'err':''}
+function render(){
+ let {ids,pos,errors,graded,picks}=st,total=ids.length,done=pos===total,n=pos+Number(graded)
+ $('#count').textContent='التقدّم  '+num(n)+' من '+num(total)
+ $('#score').textContent='إجابات صحيحة  '+num(n-errors.length)
+ $('.track i').style.width=n/total*100+'%'
+ box.replaceChildren();show('')
+ if(done){
+ $('.hero strong').textContent='✓';$('.hero span').textContent='أتممت الجولة'
+ show(errors.length?'حروف تحتاج إلى مراجعة: '+errors.map(i=>cards[i][0]).join('، '):'أحسنت! أجبت عن جميع حروف الجولة إجابة صحيحة.')
+ btn.textContent=errors.length?'تدرّب على الأخطاء فقط':'جولة جديدة بكل الحروف'
+ if(errors.length){let b=document.createElement('button');b.type='button';b.textContent='جولة جديدة بكل الحروف';b.onclick=()=>start(fresh());box.append(b)}
+ return
+ }
+ let [letter,name,ans]=cards[ids[pos]],correct=ans.length===4?ans.concat(none):ans
+ $('.hero strong').textContent=letter;$('.hero span').textContent=name
+ groups.forEach((g,i)=>{
+ if(i===0||i===4){let h=document.createElement('h2');h.innerHTML=i?'صفات لا ضدّ لها <small>· اختر كل ما ينطبق</small>':'صفات لها ضدّ <small>· اختر واحدة من كل سطر</small>';box.append(h)}
+ let row=document.createElement('div');row.className=i===4?'extra':'row'
+ g.forEach(v=>{
+ let b=document.createElement('button');b.type='button';b.textContent=v;b.disabled=graded
+ function paint(){let on=picks.includes(v);b.setAttribute('aria-pressed',String(on));b.className=graded?(correct.includes(v)?'good':on?'wrong':''):on?'sel':''}
+ paint()
+ b.onclick=()=>{
+ let on=picks.includes(v)
+ for(let j=picks.length-1;j>=0;j--)if(g.includes(picks[j])&&(i<4||v===none||picks[j]===none||picks[j]===v))picks.splice(j,1)
+ if(!on||i<4)picks.push(v)
+ row.querySelectorAll('button').forEach(el=>el.paint());show('');save()
+ }
+ b.paint=paint;row.append(b)
+ });box.append(row)
+ })
+ btn.textContent=graded?(pos===total-1?'عرض النتيجة':'الحرف التالي ←'):'تحقّق من الإجابة'
+ if(graded){let bad=errors.includes(ids[pos]);show((bad?'الصواب: ':'أحسنت! ')+ans.join('، ')+(ans.length===4?'، ولا صفة إضافية لها.':'.'),bad)}
+}
+function start(x){st=x;render();save();window.scrollTo(0,0)}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ if(st.pos===st.ids.length)return start(st.errors.length?fresh(st.errors.slice()):fresh())
+ if(st.graded){st.pos++;st.graded=false;st.picks=[];return start(st)}
+ let missing=groups.findIndex(g=>!g.some(v=>st.picks.includes(v)))
+ if(missing>=0){show(missing===4?'اختر صفة إضافية أو «لا توجد».':'اختر صفة من السطر '+num(missing+1)+' أولًا.',true);box.querySelectorAll('.row,.extra')[missing].firstChild.focus();return}
+ let id=st.ids[st.pos],ans=cards[id][2],p=st.picks.filter(v=>v!==none)
+ if(ans.length!==p.length||!ans.every(v=>p.includes(v)))st.errors.push(id)
+ st.graded=true;render();save();btn.scrollIntoView({block:'nearest'})
+}
+function tab(i){$('#cards').hidden=!i;$('#quiz').hidden=!!i;all('nav button').forEach((b,j)=>b.classList.toggle('on',i===j))}
+all('nav button').forEach((b,i)=>b.onclick=()=>tab(i))
+$('#restart').onclick=()=>{if(confirm('مسح نتائجك والبدء من جديد بكل الحروف؟')){all('details').forEach(d=>d.open=false);tab(0);start(fresh())}}
+render();tab(0);$('nav').hidden=$('#tools').hidden=false;$('#fallback').hidden=true;save()
+</script></body></html>
