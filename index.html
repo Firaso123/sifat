@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>صفات الحروف | تدريب ومراجعة</title>
+<title>صفات الحروف ومخارجها | تدريب ومراجعة</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 Tahoma,Arial,sans-serif}
 #night{position:absolute;opacity:0}
@@ -35,10 +35,22 @@ button:disabled{opacity:1;cursor:default}
 #msg:not(:empty){padding:10px;border-radius:10px;background:var(--soft);margin-top:10px}#msg.err{background:var(--red);color:var(--bad)}
 #tools{text-align:center}#tools button{background:none;color:var(--muted);font-size:14px;border:0;text-decoration:underline}
 [hidden]{display:none!important}@media(max-width:365px){form{padding:9px}button{padding:6px 2px;font-size:15px}h1{font-size:19px}}
-#definitions h2{font-size:21px;margin:18px 0 0}#definitions h3{font-size:16px;margin:20px 0 7px;color:var(--accent)}#lookup{font-size:14px}#findDef{width:100%;margin:5px 0;padding:9px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font:inherit;color:inherit}.entry{background:var(--card);padding:12px 15px;border:1px solid var(--line);border-radius:15px;margin:7px 0;line-height:1.9}.entry h4{margin:0;display:inline;font-size:18px}.entry span{display:inline-block;margin-inline-start:10px;color:var(--accent);font-size:15px}.entry strong{display:inline-block;background:var(--soft);border-radius:8px;padding:0 12px;margin-top:5px;color:var(--accent);font-size:18px}#definitions aside{border-top:1px solid var(--line);margin-top:20px}@media print{main>article{max-width:none}main article>*:not(#definitions),#lookup,#emptyDef{display:none!important}main article #definitions[hidden],#definitions .family[hidden],#definitions .entry[hidden]{display:block!important}.entry{break-inside:avoid}h3{break-after:avoid}main,#night:checked+main{--bg:white;--card:white;--ink:black;--accent:#164d41;--muted:black;--soft:white;color-scheme:light}}</style>
+#definitions h2{font-size:21px;margin:18px 0 0}#definitions h3{font-size:16px;margin:20px 0 7px;color:var(--accent)}#lookup{font-size:14px}#findDef{width:100%;margin:5px 0;padding:9px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font:inherit;color:inherit}.entry{background:var(--card);padding:12px 15px;border:1px solid var(--line);border-radius:15px;margin:7px 0;line-height:1.9}.entry h4{margin:0;display:inline;font-size:18px}.entry span{display:inline-block;margin-inline-start:10px;color:var(--accent);font-size:15px}.entry strong{display:inline-block;background:var(--soft);border-radius:8px;padding:0 12px;margin-top:5px;color:var(--accent);font-size:18px}#definitions aside{border-top:1px solid var(--line);margin-top:20px}@media print{main>article{max-width:none}main article>*:not(#definitions),#lookup,#emptyDef{display:none!important}main article #definitions[hidden],#definitions .family[hidden],#definitions .entry[hidden]{display:block!important}.entry{break-inside:avoid}h3{break-after:avoid}main,#night:checked+main{--bg:white;--card:white;--ink:black;--accent:#164d41;--muted:black;--soft:white;color-scheme:light}}@media(max-width:480px){nav{display:grid;grid-template-columns:1fr 1fr}}
+#makharij h2{font-size:21px;margin:16px 0 0}
+#makharij h3,.mkHead{display:flex;align-items:center;gap:10px}
+#makharij h3{margin:21px 0 7px;color:var(--accent);font-size:18px}
+#makharij small{font-size:14px;color:var(--muted);font-weight:400}
+.mkEntry{padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;line-height:1.9;margin-bottom:9px;break-inside:avoid}
+.mkHead h4{margin:0;font-size:16px}
+.mkHead b{margin-inline-start:auto;white-space:nowrap;font-size:20px;color:var(--accent)}
+.mkEntry strong{display:inline-block;margin-top:8px;padding:2px 12px;border-radius:9px;background:var(--soft);color:var(--accent);font-size:18px}
+#mkPick{padding:12px;background:var(--soft);border-radius:14px}
+#mkLetter{display:block;width:100%;margin:6px 0;padding:9px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+#mkStatus{font-size:14px;color:var(--accent)}
+@media print{main article.mkPrint>*:not(#makharij),main article.mkPrint #definitions[hidden],#mkPick{display:none!important}main article.mkPrint #makharij{display:block!important}}</style>
 <body><input type="checkbox" id="night"><main><article>
-<header><h1>صفات الحروف</h1><label for="night" aria-label="تبديل الوضع الليلي"></label></header>
-<nav hidden><button class="on">تدرّب</button><button>بطاقات الحروف</button><button>التعريفات</button></nav>
+<header><h1>صفات الحروف ومخارجها</h1><label for="night" aria-label="تبديل الوضع الليلي"></label></header>
+<nav hidden><button class="on">تدرّب</button><button>بطاقات الحروف</button><button>التعريفات</button><button>مخارج الحروف</button></nav>
 <section id="quiz" hidden>
 <div class="stats"><span id="count"></span><span id="score"></span></div><div class="track"><i></i></div>
 <div class="panel"><div class="hero"><strong></strong><span></span></div>
@@ -77,6 +89,35 @@ button:disabled{opacity:1;cursor:default}
 <details><summary><b>ي</b>الياء</summary><div>مجهورة، رخوة، مستفلة، منفتحة، لَيْنِيَّة</div></details>
 </section>
 <section id="definitions"><h2>تعريفات صفات الحروف</h2><p>الصفة هي الكيفيّة التي يُنطَق بها الحرف عند خروجه من مخرجه. جرّب الأمثلة بصوت مسموع، وقارن بين جريان النَّفَس وجريان الصوت.</p><label hidden id="lookup">ابحث باسم الصفة<input id="findDef" type="search" placeholder="مثلًا، الشدّة أو التوسّط"></label><p hidden id="emptyDef" role="status">لم نجد هذه الصفة. جرّب كتابة جزء من اسمها.</p><section class="family"><h3>جريان النَّفَس</h3><div class="entry"><h4>الهمس</h4><span>فَحَثَّهُ شَخْصٌ سَكَتْ</span><div>يجري كثير من هواء النَّفَس عند النطق بالحرف لضعف الاعتماد على مخرجه. جرّب الفاء الساكنة وضع يدك أمام فمك.</div><strong>أَفْ</strong></div><div class="entry"><h4>الجهر</h4><span>ما عدا حروف الهمس</span><div>ينحبس معظم هواء النَّفَس لقوّة الاعتماد على المخرج. في الزاي تسمع استمرار الصوت مع قلة الهواء الخارج.</div><strong>أَزْ</strong></div></section><section class="family"><h3>جريان الصوت</h3><div class="entry"><h4>الشِّدّة</h4><span>أَجِدْ قَطٍ بَكَتْ</span><div>ينغلق المخرج فينحبس الصوت. في التاء الساكنة ينحبس الصوت أولًا، ثم يجري النَّفَس عند انفتاح المخرج.</div><strong>أَتْ</strong></div><div class="entry"><h4>البَيْنِيّة (التوسّط)</h4><span>لِنْ عُمَرْ</span><div>يجري بعض الصوت ويُحتبس بعضه. في الميم تنطبق الشفتان ويظلّ صوت الغنّة جاريًا في الخيشوم.</div><strong>أَمْ</strong></div><div class="entry"><h4>الرَّخاوة</h4><span>ما عدا حروف الشدّة والتوسّط</span><div>يجري الصوت في المخرج جريانًا تامًّا. قارن استمرار السين بانقطاع الصوت عند التاء.</div><strong>أَسْ</strong></div></section><section class="family"><h3>اتجاه الصوت</h3><div class="entry"><h4>الاستعلاء</h4><span>خُصَّ ضَغْطٍ قِظْ</span><div>يرتفع أقصى اللسان فيتّجه الصوت إلى الحنك الأعلى. لاحظ ارتفاعه عند القاف.</div><strong>أَقْ</strong></div><div class="entry"><h4>الاستفال</h4><span>ما عدا حروف الاستعلاء</span><div>ينخفض أقصى اللسان عن هيئة الاستعلاء فلا يتصعّد الصوت إلى الحنك الأعلى. قارن الكاف بالقاف.</div><strong>أَكْ</strong></div></section><section class="family"><h3>انحصار الصوت</h3><div class="entry"><h4>الإطباق</h4><span>ص ض ط ظ</span><div>يرتفع جزء من اللسان نحو الحنك الأعلى فينحصر الصوت بينهما. تأمّل الفرق بين الصاد والسين.</div><strong>أَصْ</strong></div><div class="entry"><h4>الانفتاح</h4><span>ما عدا حروف الإطباق</span><div>لا ينحصر الصوت بين اللسان والحنك الأعلى. فالخاء مستعلية، ومع ذلك يبقى مجرى الصوت منفتحًا.</div><strong>أَخْ</strong></div></section><section class="family"><h3>صفات لا ضدّ لها</h3><div class="entry"><h4>الصَّفير</h4><span>ص س ز</span><div>حِدّة مسموعة تنشأ من مرور الصوت في مجرى ضيّق بين طرف اللسان والثنايا.</div><strong>يَسْمَعُ</strong></div><div class="entry"><h4>القَلْقَلة</h4><span>قُطْبُ جَدٍّ</span><div>عند سكون الحرف يتباعد طرفا المخرج بعد انغلاقهما فتُسمع نبرة واضحة، من غير أن تُلحق الحرف بفتحة أو ضمّة أو كسرة.</div><strong>يَجْعَلُ</strong></div><div class="entry"><h4>اللِّين</h4><span>وْ يْ بعد فتح</span><div>تخرج الواو والياء الساكنتان بسهولة إذا كان الحرف السابق مفتوحًا. تأمّل فتحة الخاء وفتحة الباء.</div><strong>خَوْف • بَيْت</strong></div><div class="entry"><h4>الانحراف</h4><span>ل ر</span><div>يميل الصوت حين يعترض اللسان طريقه. يتّجه في اللام إلى جانبي طرف اللسان، وفي الراء من الجانبين إلى وسط الطرف.</div><strong>أَلْ • أَرْ</strong></div><div class="entry"><h4>التكرير</h4><span>ر</span><div>يرتعد طرف اللسان ارتعادًا خفيًّا عند النطق بالراء. اضبط هذا الارتعاد حتى لا تسمع راءات متعدّدة، خصوصًا عند التشديد.</div><strong>الرَّحْمَٰن</strong></div><div class="entry"><h4>التفشّي</h4><span>ش</span><div>ينتشر صوت الشين في الفم من مخرجه عند وسط اللسان حتى يبلغ الأسنان العليا.</div><strong>يَشْرَبُ</strong></div><div class="entry"><h4>الاستطالة</h4><span>ض</span><div>يمتدّ مخرج الضاد على حافة اللسان نحو مخرج اللام. ويدفع الهواء المحبوس خلف اللسان طرفَه إلى الأمام حتى يلامس أصول الثنايا العليا.</div><strong>وَلَا الضَّالِّينَ</strong></div><div class="entry"><h4>الغُنّة</h4><span>ن م</span><div>صوت يخرج من الخيشوم ويلازم النون والميم. يظهر بوضوح عند تشديدهما، ومقداره حينئذٍ حركتان.</div><strong>إِنَّ • ثُمَّ</strong></div></section><section class="family"><h3>الإذلاق والإصمات في المقدّمة الجزريّة</h3><p>ذكرهما ابن الجزري في باب الصفات. لا يُطلب لهما أداء زائد في التلاوة، ولذلك لم يُدرجا في أسئلة التدريب.</p><div class="entry"><h4>الإذلاق</h4><span>فِرَّ مِنْ لُبٍّ</span><div>خِفّة الحرف وسرعة النطق به لخروجه من طرف اللسان أو من الشفتين. فاللام من الطرف، والباء من الشفتين.</div><strong>ل • ب</strong></div><div class="entry"><h4>الإصمات</h4><span>ما عدا حروف الإذلاق</span><div>وصفٌ لحروف يمتنع في الأصل أن تنفرد بتكوين جذر عربي رباعي أو خماسي. ففي «جَعْفَر» جاءت الفاء والراء من حروف الإذلاق مع الجيم والعين المصمتتين.</div><strong>ج • ع</strong></div></section><aside><h3>المراجع</h3><p>التعريفات مصوغة بالمعنى للتعليم. يجمع هذا الدليل بين وصف ابن الجزري للمخارج والصفات وشرح د. أيمن سويد لكيفية أداء الحرف.</p><p>ابن الجزري، <b>المقدّمة الجزريّة</b>، باب صفات الحروف، الأبيات ٢٠–٢٦، و<b>التمهيد في علم التجويد</b>، الباب السابع، فصل «نذكر فيه صفات الحروف وعللها».</p><p>د. أيمن رشدي سويد، <b>التجويد المصوّر</b>، الجزء الأول، مبحث صفات الحروف العربية، الصفات المتضادّة وغير المتضادّة، ومن الأخيرة الغنّة.</p></aside></section>
+<section id="makharij" hidden>
+<h2>مخارج الحروف</h2>
+<p>المخرج هو الموضع الذي يخرج منه الحرف. اختار ابن الجزري سبعة عشر مخرجًا خاصًّا، تندرج تحت خمسة مخارج عامّة.</p>
+<div id="mkPick"><label for="mkLetter">اختر حرفًا لمعرفة مخرجه</label>
+<select id="mkLetter"><option value="">جميع الحروف</option><option value="ء">ء</option><option value="ا">ا</option><option value="ب">ب</option><option value="ت">ت</option><option value="ث">ث</option><option value="ج">ج</option><option value="ح">ح</option><option value="خ">خ</option><option value="د">د</option><option value="ذ">ذ</option><option value="ر">ر</option><option value="ز">ز</option><option value="س">س</option><option value="ش">ش</option><option value="ص">ص</option><option value="ض">ض</option><option value="ط">ط</option><option value="ظ">ظ</option><option value="ع">ع</option><option value="غ">غ</option><option value="ف">ف</option><option value="ق">ق</option><option value="ك">ك</option><option value="ل">ل</option><option value="م">م</option><option value="ن">ن</option><option value="ه">هـ</option><option value="و">و</option><option value="ي">ي</option></select>
+<div role="status" id="mkStatus"></div></div>
+<section class="mkGroup"><h3>الجوف <small>مخرج واحد</small></h3>
+<div class="mkEntry" data-letters="اوي"><div class="mkHead"><small>١</small><h4>حروف المدّ</h4><b>ا و ي</b></div><div>الجوف هو الفراغ الممتدّ في الحلق والفم. مخرجه مقدّر، فلا ينتهي الصوت عند نقطة محدّدة. تخرج منه الألف الساكنة بعد فتح، والواو الساكنة بعد ضمّ، والياء الساكنة بعد كسر.</div><strong>قَالَ • يَقُولُ • قِيلَ</strong></div>
+</section><section class="mkGroup"><h3>الحلق <small>ثلاثة مخارج</small></h3>
+<div class="mkEntry" data-letters="ءه"><div class="mkHead"><small>٢</small><h4>أقصى الحلق</h4><b>ء هـ</b></div><div>أبعد موضع في الحلق عن الفم، عند الحنجرة. جرّب الهمزة ثم الهاء، ولاحظ جريان النَّفَس مع الهاء.</div><strong>يَأْتِي • يَهْدِي</strong></div>
+<div class="mkEntry" data-letters="عح"><div class="mkHead"><small>٣</small><h4>وسط الحلق</h4><b>ع ح</b></div><div>من المنطقة الواقعة بين أقصى الحلق وأدناه. قارن بين العين والحاء في الكلمتين.</div><strong>يَعْلَمُ • يَحْمِلُ</strong></div>
+<div class="mkEntry" data-letters="غخ"><div class="mkHead"><small>٤</small><h4>أدنى الحلق</h4><b>غ خ</b></div><div>أقرب أجزاء الحلق إلى الفم، عند منطقة اللهاة. لاحظ الفرق بين الغين والخاء.</div><strong>يَغْفِرُ • يَخْرُجُ</strong></div>
+</section><section class="mkGroup"><h3>اللسان <small>عشرة مخارج</small></h3>
+<div class="mkEntry" data-letters="ق"><div class="mkHead"><small>٥</small><h4>أقصى اللسان</h4><b>ق</b></div><div>يلتقي أقصى اللسان بما يقابله من الحنك اللحميّ، وهو الجزء الرخو من سقف الفم.</div><strong>يَقْطَعُونَ</strong></div>
+<div class="mkEntry" data-letters="ك"><div class="mkHead"><small>٦</small><h4>أقرب إلى الفم من القاف</h4><b>ك</b></div><div>يلتقي أقصى اللسان بالمنطقة التي يجتمع فيها الحنك اللحميّ والعظميّ. تقدّم قليلًا عن موضع القاف.</div><strong>يَكْتُبُ</strong></div>
+<div class="mkEntry" data-letters="جشي"><div class="mkHead"><small>٧</small><h4>وسط اللسان</h4><b>ج ش ي</b></div><div>من وسط اللسان مع ما يقابله من وسط الحنك الأعلى. يشمل هذا الموضع الياء المتحرّكة والساكنة غير المدّيّة، مثل ياء «بَيْت».</div><strong>يَجْعَلُ • يَشْرَبُ • بَيْت</strong></div>
+<div class="mkEntry" data-letters="ض"><div class="mkHead"><small>٨</small><h4>حافّة اللسان</h4><b>ض</b></div><div>من إحدى حافّتَي اللسان أو كلتيهما مع ما يليها من الأضراس العليا. لاحظ موضع الضغط على الجانب عند نطق الضاد.</div><strong>فَضْل</strong></div>
+<div class="mkEntry" data-letters="ل"><div class="mkHead"><small>٩</small><h4>مقدّمة حافّتَي اللسان</h4><b>ل</b></div><div>يمتدّ موضع التلامس من أدنى الحافّتَين إلى نهاية طرف اللسان، مع ما يقابل ذلك من لِثَة الأسنان العليا. يمرّ الصوت من الجانبين.</div><strong>قُلْ</strong></div>
+<div class="mkEntry" data-letters="ن"><div class="mkHead"><small>١٠</small><h4>طرف اللسان مع اللِّثة</h4><b>ن</b></div><div>يلتقي طرف اللسان باللِّثة خلف الثنايا العليا، أسفل مخرج اللام قليلًا. وتخرج الغنّة المصاحبة للنون من الخيشوم.</div><strong>أَنْعَمْتَ</strong></div>
+<div class="mkEntry" data-letters="ر"><div class="mkHead"><small>١١</small><h4>طرف اللسان وشيء من ظهره</h4><b>ر</b></div><div>يقارب موضع النون، ويدخل فيه جزء من ظهر طرف اللسان مع اللِّثة العليا. احذر أن تُسمع أكثر من راء.</div><strong>مَرْيَمَ</strong></div>
+<div class="mkEntry" data-letters="طدت"><div class="mkHead"><small>١٢</small><h4>أصول الثنايا العليا</h4><b>ط د ت</b></div><div>يلتقي طرف اللسان بالثنايا العليا عند اتصالها باللِّثة. قارن تلامس الطرف هنا بموضعه في الثاء.</div><strong>أَطْعَمَ • قَدْ • أَتْلُ</strong></div>
+<div class="mkEntry" data-letters="صسز"><div class="mkHead"><small>١٣</small><h4>فوق الثنايا السفلى</h4><b>ص س ز</b></div><div>يقترب طرف اللسان من المنطقة فوق الثنايا السفلى، ويبقى ممرّ ضيّق يمرّ فيه صوت الصفير.</div><strong>يَصْبِرُ • يَسْمَعُ • أَزْوَاج</strong></div>
+<div class="mkEntry" data-letters="ظذث"><div class="mkHead"><small>١٤</small><h4>أطراف الثنايا العليا</h4><b>ظ ذ ث</b></div><div>يلامس طرف اللسان الحافّة القاطعة للثنايا العليا. لاحظ الفرق بين طرف السنّ هنا وأصله عند نطق التاء.</div><strong>يَظْلِمُ • إِذْ • مِثْل</strong></div>
+</section><section class="mkGroup"><h3>الشفتان <small>مخرجان</small></h3>
+<div class="mkEntry" data-letters="ف"><div class="mkHead"><small>١٥</small><h4>بطن الشفة السفلى</h4><b>ف</b></div><div>يلامس باطن الشفة السفلى أطراف الثنايا العليا، ويمرّ النَّفَس بينهما.</div><strong>أَفْلَحَ</strong></div>
+<div class="mkEntry" data-letters="بمو"><div class="mkHead"><small>١٦</small><h4>بين الشفتين</h4><b>ب م و</b></div><div>تنطبق الشفتان في الباء والميم، وتصاحب الميم غنّة. وفي الواو غير المدّيّة تستدير الشفتان مع بقاء فتحة بينهما وارتفاع أقصى اللسان.</div><strong>أَبْصَار • أَمْ • خَوْف</strong></div>
+</section><section class="mkGroup"><h3>الخيشوم <small>مخرج واحد</small></h3>
+<div class="mkEntry" data-letters="نم"><div class="mkHead"><small>١٧</small><h4>مخرج الغُنّة</h4><b>الغُنّة</b></div><div>الخيشوم هو التجويف الأنفي الذي يمرّ فيه صوت الغنّة المصاحبة للنون والميم. أمّا موضع النون الفمويّ فعند طرف اللسان، وموضع الميم بين الشفتين.</div><strong>إِنَّ • ثُمَّ</strong></div>
+</section><aside><h3>المراجع</h3><p>صيغت الشروح بالمعنى، وأُضيفت الأمثلة للتدريب على النطق.</p><p>ابن الجزري، <b>المقدّمة الجزريّة</b>، باب مخارج الحروف، الأبيات ١٠–١٩، و<b>التمهيد في علم التجويد</b>، الباب الثامن.</p><p>د. أيمن رشدي سويد، <b>التجويد المصوّر</b>، الجزء الأول، مبحث مخارج الحروف العربية.</p></aside></section>
 <div id="tools" hidden><button id="restart">تصفير التقدّم</button><p id="storage"></p></div>
 <footer>التجويد المصوّر · د. أيمن سويد<br>صفات الحروف موزّعة على حروف الهجاء · ص ٢٠٤–٢٠٥</footer>
 </article></main>
@@ -148,8 +189,25 @@ all('.entry').forEach(e=>e.hidden=!normalizeDef(e.querySelector('h4').textConten
 all('.family').forEach(f=>f.hidden=!f.querySelector('.entry:not([hidden])'))
 $('#emptyDef').hidden=!!$('.entry:not([hidden])')
 }
-function tab(i){$('#cards').hidden=i!==1;$('#quiz').hidden=i!==0;$('#definitions').hidden=i!==2;$('#tools').hidden=i===2;$('footer').hidden=i===2;all('nav button').forEach((b,j)=>b.classList.toggle('on',i===j))}
+function filterMakhraj(){
+ const l=$('#mkLetter').value
+ all('.mkEntry').forEach(e=>e.hidden=!e.dataset.letters.includes(l))
+ all('.mkGroup').forEach(g=>g.hidden=!g.querySelector('.mkEntry:not([hidden])'))
+ $('#mkStatus').textContent=({و:'قارن الواو المدّيّة بالواو غير المدّيّة.',ي:'قارن الياء المدّيّة بالياء غير المدّيّة.',م:'لاحظ مخرج الميم ومخرج غنّتها.',ن:'لاحظ مخرج النون ومخرج غنّتها.'})[l]||(l?'اختر «جميع الحروف» لعرض المخارج كلّها.':'٥ مخارج عامّة · ١٧ مخرجًا خاصًّا')
+}
+$('#mkLetter').onchange=filterMakhraj
+filterMakhraj()
+const routes=['#quiz','#cards','#definitions','#makharij']
+function tab(i){
+ routes.forEach((id,j)=>$(id).hidden=i!==j)
+ $('#tools').hidden=$('footer').hidden=i>=2
+ $('article').classList.toggle('mkPrint',i===3)
+ all('nav button').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',String(i===j))})
+ if(location.hash!==routes[i]&&(i!==2||location.hash))history.replaceState(null,'',routes[i])
+}
+function route(){const i=routes.indexOf(location.hash);tab(i<0?2:i)}
+window.addEventListener('hashchange',route)
 all('nav button').forEach((b,i)=>b.onclick=()=>tab(i))
 $('#restart').onclick=()=>{if(confirm('مسح نتائجك والبدء من جديد بكل الحروف؟')){all('details').forEach(d=>d.open=false);tab(0);start(fresh())}}
-render();tab(2);$('nav').hidden=false;$('#fallback').hidden=true;save()
+render();route();$('nav').hidden=false;$('#fallback').hidden=true;save()
 </script></body></html>
